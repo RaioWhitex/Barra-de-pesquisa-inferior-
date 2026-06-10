@@ -1,0 +1,110 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:           #e2e6ee;
+  --btn-bg:       #e8ecf4;
+  --shadow-light: rgba(255, 255, 255, 0.90);
+  --shadow-dark:  rgba(163, 177, 198, 0.72);
+  --text:         #6b7280;
+  --text-active:  #5b6dd6;
+  --font:         'Geist Mono', 'Courier New', monospace;
+  --btn-h:        50px;
+  --btn-w:        56px;
+  --radius:       10px;
+  --gap:          10px;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── WRAPPER ── */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  background: var(--bg);
+  border-radius: 18px;
+  padding: 22px 28px;
+  box-shadow:
+    10px 10px 26px var(--shadow-dark),
+    -10px -10px 26px var(--shadow-light);
+  animation: rise 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── BASE BUTTON ── */
+.btn {
+  height: var(--btn-h);
+  width: var(--btn-w);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    5px 5px 12px var(--shadow-dark),
+    -5px -5px 12px var(--shadow-light);
+
+  transition:
+    box-shadow 0.18s ease,
+    color      0.18s ease,
+    transform  0.12s ease;
+}
+
+/* Hover */
+.btn:hover {
+  color: var(--text-active);
+  box-shadow:
+    3px 3px 7px var(--shadow-dark),
+    -3px -3px 7px var(--shadow-light);
+}
+
+/* Press */
+.btn:active {
+  transform: scale(0.94);
+  box-shadow:
+    inset 3px 3px 8px var(--shadow-dark),
+    inset -3px -3px 8px var(--shadow-light);
+}
+
+/* Wide (Previous / Next) */
+.btn--wide {
+  width: 110px;
+  font-size: 0.80rem;
+  letter-spacing: 0.04em;
+}
+
+/* ── ACTIVE PAGE (radio:checked) ── */
+#pg1:checked ~ .n1,
+#pg2:checked ~ .n2,
+#pg3:checked ~ .n3,
+#pg4:checked ~ .n4,
+#pg5:checked ~ .n5,
+#pg6:checked ~ .n6,
+#pg7:checked ~ .n7,
+#pg8:checked ~ .n8 {
+  color: var(--text-active);
+  box-shadow:
+    inset 4px 4px 10px var(--shadow-dark),
+    inset -4px -4px 10px var(--shadow-light);
+}
